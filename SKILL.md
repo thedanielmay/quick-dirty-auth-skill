@@ -3,7 +3,7 @@ name: quick-dirty-auth
 description: 'Use when the user wants to put a local app on the public web behind a sign-in gate quickly: "deploy this with a password", "put auth on this and ship it", "expose this app but lock it down", "quick dirty auth". Detects the app shape (Next.js, Node server, Fastify, or static), applies a server-enforced gate (shared password by default; Cloudflare Access JWT check when the domain is already on Cloudflare), deploys to Vercel, and reports a live URL. Optimizes for hands-off operation. Also handles teardown.'
 license: MIT
 metadata:
-  version: "1.3.1"
+  version: "1.3.2"
 ---
 
 # quick-dirty-auth

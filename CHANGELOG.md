@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2 - 2026-12-07
+
+- The version and tag gate now travels with the repo. `scripts/hooks/pre-commit` runs the agent-tools skills checker, and `scripts/install-hooks.sh` links it into `.git/hooks`, which a clone does not carry. `SKILLS_CHECK` points the hook at a copy of the checker kept elsewhere.
+
 ## 1.3.1 - 2026-11-26
 
 - `verify` allows a `.gitkeep` in `public/` only when it is empty or holds only spaces, tabs and line breaks.

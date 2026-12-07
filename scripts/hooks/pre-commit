@@ -1,0 +1,19 @@
+#!/bin/sh
+# Refuse a commit that ships a version change without a matching tag, or whose
+# SKILL.md and .claude-plugin/plugin.json disagree. Linked in by
+# scripts/install-hooks.sh, so the gate travels with the repo.
+C="${SKILLS_CHECK:-$HOME/projects/agent-tools/tools/skills-check/check.py}"
+if [ ! -f "$C" ]; then
+  echo "skills-check not found at $C, so the check cannot run. The commit is blocked. Put agent-tools there, or set SKILLS_CHECK to another copy. To commit once without the check: git commit --no-verify" >&2
+  exit 1
+fi
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "skills-check: python3 not found, so the check cannot run. The commit is blocked. To commit once without the check: git commit --no-verify" >&2
+  exit 1
+fi
+python3 "$C" --roots "$(git rev-parse --show-toplevel)"
+rc=$?
+if [ "$rc" -gt 1 ]; then
+  echo "skills-check: the check crashed (exit $rc, see above). The commit is blocked. To commit once without the check: git commit --no-verify" >&2
+fi
+exit $rc

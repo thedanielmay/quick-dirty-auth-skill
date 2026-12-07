@@ -30,3 +30,7 @@ If a site was published with 1.0.3 or earlier, apply the gate again, redeploy, a
 ## Changes
 
 See [CHANGELOG.md](CHANGELOG.md).
+
+## Hooks
+
+A clone does not carry hooks, so run `scripts/install-hooks.sh` once after cloning. It links `scripts/hooks/pre-commit` into `.git/hooks`, and every commit is then checked by `~/projects/agent-tools/tools/skills-check/check.py`; set `SKILLS_CHECK` if the checker lives somewhere else. It refuses a commit whose `SKILL.md` and `.claude-plugin/plugin.json` versions disagree, and one that ships changes without a matching `vX.Y.Z` tag.
