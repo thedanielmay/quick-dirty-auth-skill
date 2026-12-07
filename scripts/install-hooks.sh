@@ -1,13 +1,7 @@
 #!/bin/sh
-# Link this repo's hooks into .git/hooks, which git does not clone.
-# Run once after cloning, then any commit is checked by scripts/hooks/pre-commit.
+# Link this repo's pre-commit hook into .git/hooks, which git does not clone.
 set -eu
 root=$(git rev-parse --show-toplevel)
-cd "$root"
-for hook in scripts/hooks/*; do
-  [ -f "$hook" ] || continue
-  name=$(basename "$hook")
-  chmod +x "$hook"
-  ln -sf "../../scripts/hooks/$name" ".git/hooks/$name"
-  echo "linked $name -> scripts/hooks/$name"
-done
+chmod +x "$root/scripts/hooks/pre-commit"
+ln -sf ../../scripts/hooks/pre-commit "$root/.git/hooks/pre-commit"
+echo "linked pre-commit -> scripts/hooks/pre-commit"
